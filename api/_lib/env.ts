@@ -56,7 +56,7 @@ const signOpen = (messageId: number) => sign(`open:${messageId}`).slice(0, 16)
 export const openPixelUrl = (messageId: number) => `${publicUrl()}/api/open?m=${messageId}&t=${signOpen(messageId)}`
 
 /** Open tracking is off (user's call, 2026-11-09): no email carries the pixel and none is logged as tracked. Set true to turn it back on. */
-export const TRACK_OPENS = false
+export const TRACK_OPENS = true
 
 /** The pixel for one email, or nothing while open tracking is off. */
 export const pixelFor = (messageId: number) => (TRACK_OPENS ? openPixelUrl(messageId) : undefined)
